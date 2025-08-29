@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>七夕情人节 💖</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    .heart {
+      width: 150px;
+      height: 150px;
+      background-color: #ff4d6d;
+      position: relative;
+      transform: rotate(-45deg);
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+      margin-top: 20px;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 150px;
+      height: 150px;
+      background-color: #ff4d6d;
+      border-radius: 50%;
+      position: absolute;
+    }
+    .heart::before { top: -75px; left: 0; }
+    .heart::after { left: 75px; top: 0; }
+    @keyframes pulse {
+      0% { transform: rotate(-45deg) scale(1); }
+      50% { transform: rotate(-45deg) scale(1.1); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 1.5em;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vidéo en fond -->
+  <video autoplay loop muted playsinline id="bg-video">
+    <source src="video.mp4.mp4" type="video/mp4">
+    您的浏览器不支持视频播放。
+  </video>
+
+  <!-- Musique (cachée, démarre après clic) -->
+  <audio id="bg-music" src="amour.mp3.mp3" loop></audio>
+
+  <div class="container">
+    <div class="heart" onclick="askFood()"></div>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function askFood() {
+      // Lancer la musique
+      const music = document.getElementById("bg-music");
+      if (music.paused) {
+        music.play().catch(err => console.log("Autoplay bloqué: ", err));
+      }
+
+      // Poser la question en chinois
+      let food = prompt("💖 你今晚想吃什么呢？");
+      if (food) {
+        document.getElementById("message").innerText = "太好了！我们吃 " + food + " 🍽️";
+      } else {
+        document.getElementById("message").innerText = "你没有选择…但我还是爱你 💕";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
